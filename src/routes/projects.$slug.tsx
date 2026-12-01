@@ -66,15 +66,25 @@ function Section({
   );
 }
 
-function List({ items }: { items: string[] }) {
+/** With `labeled`, the text before each item's first ": " is shown in bold. */
+function List({ items, labeled }: { items: string[]; labeled?: boolean }) {
   return (
     <ul className="grid gap-4">
-      {items.map((i) => (
-        <li key={i} className="grid grid-cols-[1.25rem_1fr]">
-          <span aria-hidden className="mt-[0.7em] h-2 w-2 bg-field" />
-          <span>{i}</span>
-        </li>
-      ))}
+      {items.map((i) => {
+        const cut = labeled ? i.indexOf(": ") : -1;
+        return (
+          <li key={i} className="grid grid-cols-[1.25rem_1fr]">
+            <span aria-hidden className="mt-[0.7em] h-2 w-2 bg-field" />
+            {cut > 0 ? (
+              <span>
+                <strong className="font-bold">{i.slice(0, cut)}:</strong> {i.slice(cut + 2)}
+              </span>
+            ) : (
+              <span>{i}</span>
+            )}
+          </li>
+        );
+      })}
     </ul>
   );
 }
@@ -148,8 +158,14 @@ function ProjectPage() {
         </Section>
 
         <Section title={p.builtTitle ?? "What I built"}>
-          <List items={p.built} />
+          <List items={p.built} labeled={p.builtLabeled} />
         </Section>
+
+        {p.sections?.map((sec) => (
+          <Section key={sec.title} title={sec.title}>
+            <List items={sec.items} labeled={sec.labeled} />
+          </Section>
+        ))}
 
         <Section title="Tools">
           <div className="flex flex-wrap gap-2">

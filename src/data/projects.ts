@@ -42,11 +42,16 @@ export interface Project {
   images: { src: string; alt: string; wide?: boolean }[];
   overview: string;
   built: string[];
+  /** Bold each built item's "Name:" prefix. */
+  builtLabeled?: boolean;
   /** Heading for the built list; defaults to "What I built". */
   builtTitle?: string;
   snippets: Snippet[];
   challenges: string[];
   learned: string[];
+  /** Extra titled lists, shown in order after the built list; a content-only way to add sections. */
+  /** Set `labeled` to bold each item's "Name:" prefix. */
+  sections?: { title: string; items: string[]; labeled?: boolean }[];
   /** Work still planned, shown under "Still to come". */
   next?: string[];
   /** An addressing plan shown as a table. */
@@ -283,8 +288,20 @@ $server->process_requests("requests");`,
     summary:
       "The ISP router demoted to bridge mode, with a Netgate 1100 running pfSense+ in charge of the house.",
     status: "Done",
-    tags: ["Networking", "Homelab", "Security"],
-    tech: ["pfSense+", "Netgate 1100", "Ubiquiti AP", "Bridge mode", "Cat6", "Cisco Packet Tracer"],
+    tags: ["Networking", "Homelab", "Security", "Monitoring"],
+    tech: [
+      "pfSense+",
+      "Netgate 1100",
+      "Ubiquiti AP",
+      "Bridge mode",
+      "pfBlockerNG",
+      "Netgate auto config backup",
+      "Tailscale",
+      "Pi-hole",
+      "Nagios",
+      "Cat6",
+      "Cisco Packet Tracer",
+    ],
     thumbnail: pfsense,
     images: [
       {
@@ -294,11 +311,38 @@ $server->process_requests("requests");`,
     ],
     overview:
       "An ISP router decides everything for you. Replacing it with an open-source firewall put routing, DHCP, DNS and the firewall rules where I can see and change them. The diagram is a Packet Tracer model of the network, but the network itself is built on real hardware; a photo of it will go up once it's mounted in a server rack.",
+    builtLabeled: true,
     built: [
-      "pfSense+ on a Netgate 1100, its WAN facing the ISP router in bridge mode.",
-      "LAN into a 6-port unmanaged switch, later replaced with a different switch.",
-      "The PC, TV and printer wired to the switch over Cat6.",
-      "A Ubiquiti access point placed to cover the whole house, managed from a phone or PC.",
+      "pfSense+: runs on a Netgate 1100, its WAN facing the ISP router in bridge mode.",
+      "Switch: the LAN started on a 6-port unmanaged switch, later replaced with a PoE switch.",
+      "Wired devices: the PC, TV and printer, connected to the switch over Cat6.",
+      "Wi-Fi: a Ubiquiti access point placed to cover the whole house, managed from a phone or PC.",
+    ],
+    sections: [
+      {
+        title: "Services",
+        labeled: true,
+        items: [
+          "Firewall: with the ISP router in bridge mode, pfSense is the only device facing the internet. No ports are forwarded, and inbound traffic is dropped unless it answers a connection started from inside.",
+          "pfBlockerNG: blocks traffic to and from known-malicious IP addresses and domains using regularly updated blocklists, before it ever reaches a device.",
+          "Tailscale: runs on pfSense itself, advertising the LAN as a subnet route and acting as an exit node, so I can reach home or browse safely on untrusted Wi-Fi without opening anything to the internet.",
+          "DHCP: pfSense hands out every address, so I know what each device on the network is and where to find it.",
+          "Pi-hole: answers DNS for the house and drops requests to ad and tracking domains for every device, including the TV and phones.",
+          "Automatic config backups to Netgate: pfSense+ saves its configuration to Netgate's servers whenever it changes, so if the firewall fails or a change goes wrong, the whole setup can be restored instead of rebuilt by hand.",
+        ],
+      },
+      {
+        title: "Monitoring",
+        labeled: true,
+        items: [
+          "Nagios: runs in its own VM on the Proxmox server and watches pfSense, the UniFi access point, the PC, the printer and itself, 23 checks in all.",
+          "Ping and port checks: show when a host or service goes down.",
+          "SNMP: reads interface counters from the network devices.",
+          "NRPE: checks disk, load and memory on the hosts themselves.",
+          "After a change: a green Nagios board after any firewall or network change is the proof nothing broke.",
+          "Why it exists: a dead Pi-hole SD card once took DNS down for the whole house before anyone noticed.",
+        ],
+      },
     ],
     snippets: [],
     challenges: [],
