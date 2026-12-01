@@ -517,7 +517,7 @@ cat /etc/pve/storage.cfg`,
   },
   {
     slug: "pfsense-home-network",
-    title: "pfSense home edge",
+    title: "Home Network",
     where: "Homelab",
     summary:
       "The ISP router demoted to bridge mode, with a Netgate 1100 running pfSense+ in charge of the house.",
