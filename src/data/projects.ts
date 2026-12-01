@@ -311,7 +311,6 @@ $server->process_requests("requests");`,
     summary:
       "Three campus buildings, a remote branch and a cloud edge, joined by serial WAN links and RIPv2.",
     status: "Done",
-    featured: true,
     tags: ["Networking"],
     tech: [
       "Cisco Packet Tracer",
@@ -423,7 +422,6 @@ interface GigabitEthernet0/0.100
     where: "Homelab",
     summary: "One dashboard for every device and service at home, running on its own Proxmox VM.",
     status: "In progress",
-    featured: true,
     tags: ["Homelab", "Monitoring", "Automation"],
     tech: [
       "Nagios Core",
@@ -522,6 +520,7 @@ cat /etc/pve/storage.cfg`,
     summary:
       "An old desktop with new RAM and an SSD, now the hypervisor every other homelab project runs on.",
     status: "Done",
+    featured: true,
     tags: ["Homelab"],
     tech: ["Proxmox VE", "Virtualization", "LXC", "RAM and SSD upgrade"],
     thumbnail: homeServer,
@@ -602,6 +601,7 @@ cat /etc/pve/storage.cfg`,
     summary:
       "Trouble tickets worked like a help desk would: no internet, a dead website, a department offline, phones that won't register.",
     status: "In progress",
+    featured: true,
     tags: ["Networking", "Troubleshooting"],
     tech: ["Cisco Packet Tracer", "Cisco IOS", "Troubleshooting"],
     thumbnail: labs,
