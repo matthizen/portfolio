@@ -151,6 +151,12 @@ function ProjectPage() {
           <List items={p.built} />
         </Section>
 
+        {p.sections?.map((sec) => (
+          <Section key={sec.title} title={sec.title}>
+            <List items={sec.items} />
+          </Section>
+        ))}
+
         <Section title="Tools">
           <div className="flex flex-wrap gap-2">
             {p.tech.map((t) => (

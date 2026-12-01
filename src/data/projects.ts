@@ -47,6 +47,8 @@ export interface Project {
   snippets: Snippet[];
   challenges: string[];
   learned: string[];
+  /** Extra titled lists, shown in order after the built list; a content-only way to add sections. */
+  sections?: { title: string; items: string[] }[];
   /** Work still planned, shown under "Still to come". */
   next?: string[];
   /** An addressing plan shown as a table. */
@@ -283,8 +285,18 @@ $server->process_requests("requests");`,
     summary:
       "The ISP router demoted to bridge mode, with a Netgate 1100 running pfSense+ in charge of the house.",
     status: "Done",
-    tags: ["Networking", "Homelab", "Security"],
-    tech: ["pfSense+", "Netgate 1100", "Ubiquiti AP", "Bridge mode", "Cat6", "Cisco Packet Tracer"],
+    tags: ["Networking", "Homelab", "Security", "Monitoring"],
+    tech: [
+      "pfSense+",
+      "Netgate 1100",
+      "Ubiquiti AP",
+      "Bridge mode",
+      "Tailscale",
+      "Pi-hole",
+      "Nagios",
+      "Cat6",
+      "Cisco Packet Tracer",
+    ],
     thumbnail: pfsense,
     images: [
       {
@@ -299,6 +311,27 @@ $server->process_requests("requests");`,
       "LAN into a 6-port unmanaged switch, later replaced with a different switch.",
       "The PC, TV and printer wired to the switch over Cat6.",
       "A Ubiquiti access point placed to cover the whole house, managed from a phone or PC.",
+    ],
+    sections: [
+      {
+        title: "Keeping it secure",
+        items: [
+          "With the ISP router in bridge mode, pfSense is the only device facing the internet, so every packet in or out passes its firewall rules.",
+          "No ports are forwarded. Inbound traffic from the WAN is dropped unless it answers a connection started from inside.",
+          "Remote access goes through Tailscale running on pfSense itself: it advertises the LAN as a subnet route and acts as an exit node, so I can reach home or browse safely on untrusted Wi-Fi without opening anything to the internet.",
+          "DNS for the house goes through the Pi-hole, which drops requests to ad and tracking domains for every device, including the TV and phones.",
+          "pfSense hands out addresses over DHCP, so I know what every device on the network is and where to find it.",
+        ],
+      },
+      {
+        title: "Monitoring",
+        items: [
+          "A Nagios VM on the Proxmox server watches the network: pfSense, the UniFi access point, the PC, the printer and the Nagios server itself, 23 checks in all.",
+          "Ping and port checks show when a host or service goes down; SNMP reads interface counters, and NRPE checks disk, load and memory on the hosts themselves.",
+          "After any firewall or network change, a green Nagios board is the proof nothing broke.",
+          "A dead Pi-hole SD card once took DNS down for the whole house before anyone noticed. That outage is why the monitoring exists.",
+        ],
+      },
     ],
     snippets: [],
     challenges: [],
