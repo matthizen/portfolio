@@ -42,6 +42,8 @@ export interface Project {
   images: { src: string; alt: string; wide?: boolean }[];
   overview: string;
   built: string[];
+  /** Bold each built item's "Name:" prefix. */
+  builtLabeled?: boolean;
   /** Heading for the built list; defaults to "What I built". */
   builtTitle?: string;
   snippets: Snippet[];
@@ -309,11 +311,12 @@ $server->process_requests("requests");`,
     ],
     overview:
       "An ISP router decides everything for you. Replacing it with an open-source firewall put routing, DHCP, DNS and the firewall rules where I can see and change them. The diagram is a Packet Tracer model of the network, but the network itself is built on real hardware; a photo of it will go up once it's mounted in a server rack.",
+    builtLabeled: true,
     built: [
-      "pfSense+ on a Netgate 1100, its WAN facing the ISP router in bridge mode.",
-      "LAN into a 6-port unmanaged switch, later replaced with a different switch.",
-      "The PC, TV and printer wired to the switch over Cat6.",
-      "A Ubiquiti access point placed to cover the whole house, managed from a phone or PC.",
+      "pfSense+: runs on a Netgate 1100, its WAN facing the ISP router in bridge mode.",
+      "Switch: the LAN started on a 6-port unmanaged switch, later replaced with a different switch.",
+      "Wired devices: the PC, TV and printer, connected to the switch over Cat6.",
+      "Wi-Fi: a Ubiquiti access point placed to cover the whole house, managed from a phone or PC.",
     ],
     sections: [
       {

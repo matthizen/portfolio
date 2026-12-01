@@ -158,7 +158,7 @@ function ProjectPage() {
         </Section>
 
         <Section title={p.builtTitle ?? "What I built"}>
-          <List items={p.built} />
+          <List items={p.built} labeled={p.builtLabeled} />
         </Section>
 
         {p.sections?.map((sec) => (
