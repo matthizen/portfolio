@@ -5,6 +5,7 @@ import { projects } from "@/data/projects";
 import { external, links, site } from "@/data/site";
 import { channel, thumbnailUrl, videos, watchUrl } from "@/data/youtube";
 import homeServer from "@/assets/projects/home-server.png";
+import homeNetwork from "@/assets/projects/pfsense.png";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -128,34 +129,32 @@ function BigPicture() {
       <div className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 md:py-28 lg:px-8">
         <div data-reveal className="grid gap-6 md:grid-cols-12 md:items-end">
           <h2 id="lab-h" className="text-head md:col-span-7">
-            One old PC, four servers
+            Home Network
           </h2>
           <p className="max-w-[44ch] md:col-span-5">
-            The homelab runs on a desktop I upgraded instead of replacing. Proxmox splits it into
-            this website, a Minecraft server, the Nagios box that watches the rest, and a container
-            waiting for Plex.
+            The ISP router is in bridge mode and pfSense runs the house: routing, DHCP, DNS and the
+            firewall. Behind it, a PoE switch feeds the Proxmox server, the Pi-hole, the wired
+            devices and a UniFi access point for everything wireless.
           </p>
         </div>
         <figure data-reveal className="mt-12">
-          <div className="overflow-hidden">
+          <div className="overflow-hidden bg-white">
             <img
-              src={homeServer}
-              alt="Proxmox VE 9.2.2 on node pve: the shell lists the plex, portfolio, minecraft and Nagios guests and the storage pools"
+              src={homeNetwork}
+              alt="Packet Tracer diagram of the home network: the ISP feeds a home gateway in bridge mode, then pfSense, then a PoE switch connecting the Proxmox server, the Pi-hole, a PC, a printer, a TV and a UniFi access point serving an iPhone, a ThinkPad and an iPad"
               className="drift h-auto w-full"
-              width={1920}
-              height={1100}
+              width={1105}
+              height={698}
             />
           </div>
           <figcaption className="mt-4 flex flex-col gap-2 font-sans text-small opacity-80 sm:flex-row sm:justify-between">
-            <span>
-              Node pve, Proxmox VE 9.2.2: guests 100 to 103 and the storage pools behind them.
-            </span>
+            <span>The home network, modeled in Packet Tracer and built on real hardware.</span>
             <Link
               to="/projects/$slug"
-              params={{ slug: "home-server" }}
+              params={{ slug: "pfsense-home-network" }}
               className="font-bold underline underline-offset-4"
             >
-              How the server was built
+              How the network was built
             </Link>
           </figcaption>
         </figure>
