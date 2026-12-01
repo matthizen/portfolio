@@ -48,7 +48,8 @@ export interface Project {
   challenges: string[];
   learned: string[];
   /** Extra titled lists, shown in order after the built list; a content-only way to add sections. */
-  sections?: { title: string; items: string[] }[];
+  /** Set `labeled` to bold each item's "Name:" prefix. */
+  sections?: { title: string; items: string[]; labeled?: boolean }[];
   /** Work still planned, shown under "Still to come". */
   next?: string[];
   /** An addressing plan shown as a table. */
@@ -317,6 +318,7 @@ $server->process_requests("requests");`,
     sections: [
       {
         title: "Services",
+        labeled: true,
         items: [
           "Firewall: with the ISP router in bridge mode, pfSense is the only device facing the internet. No ports are forwarded, and inbound traffic is dropped unless it answers a connection started from inside.",
           "pfBlockerNG: blocks traffic to and from known-malicious IP addresses and domains using regularly updated blocklists, before it ever reaches a device.",
