@@ -528,7 +528,7 @@ cat /etc/pve/storage.cfg`,
     images: [
       {
         src: pfsense,
-        alt: "Packet Tracer diagram of the home network: pfSense at the top on 12.21.21.0/24 feeding a PoE switch, which connects the Proxmox server on VLAN 50, a PC on VLAN 99, a printer, the Pi-hole and a UniFi access point serving an iPhone, a ThinkPad and an iPad",
+        alt: "Packet Tracer diagram of the home network: the ISP feeds a home gateway in bridge mode, then pfSense, then a PoE switch connecting the Proxmox server, the Pi-hole, a PC, a printer, a TV and a UniFi access point serving an iPhone, a ThinkPad and an iPad",
       },
     ],
     overview:
