@@ -314,7 +314,7 @@ $server->process_requests("requests");`,
     builtLabeled: true,
     built: [
       "pfSense+: runs on a Netgate 1100, its WAN facing the ISP router in bridge mode.",
-      "Switch: the LAN started on a 6-port unmanaged switch, later replaced with a different switch.",
+      "Switch: the LAN started on a 6-port unmanaged switch, later replaced with a PoE switch.",
       "Wired devices: the PC, TV and printer, connected to the switch over Cat6.",
       "Wi-Fi: a Ubiquiti access point placed to cover the whole house, managed from a phone or PC.",
     ],
