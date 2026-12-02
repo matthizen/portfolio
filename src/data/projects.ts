@@ -401,6 +401,7 @@ $server->process_requests("requests");`,
     summary:
       "Three campus buildings, a remote branch and a cloud edge, joined by serial WAN links and RIPv2.",
     status: "Done",
+    featured: true,
     tags: ["Networking"],
     tech: [
       "Cisco Packet Tracer",
@@ -610,7 +611,6 @@ cat /etc/pve/storage.cfg`,
     summary:
       "An old desktop with new RAM and an SSD, now the hypervisor every other homelab project runs on.",
     status: "Done",
-    featured: true,
     tags: ["Homelab"],
     tech: ["Proxmox VE", "Virtualization", "LXC", "RAM and SSD upgrade"],
     thumbnail: homeServer,
