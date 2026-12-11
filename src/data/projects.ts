@@ -75,7 +75,7 @@ export const projects: Project[] = [
     where: "Team project",
     summary:
       "A four-person team project: a financial-services office rebuilt in Packet Tracer with six VLANs, OSPF, central DHCP, DNS, RADIUS, Syslog and NTP, and ACLs tested in both directions.",
-    status: "In progress",
+    status: "Done",
     featured: true,
     tags: ["Networking", "Security"],
     tech: [
