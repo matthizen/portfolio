@@ -1,0 +1,56 @@
+{
+  "criteria_version": "1.0.0",
+  "_note": "Set BEFORE seeing results. `fxbot criteria lock` hashes this file; editing it afterwards invalidates the gate.",
+  "initial_equity_usd": 100000,
+  "periods": {
+    "history_start": "2015-01-01",
+    "dev_start": "2016-01-01",
+    "dev_end": "2022-12-31",
+    "holdout_start": "2023-01-01",
+    "holdout_end": "2025-12-31"
+  },
+  "data": {
+    "max_missing_fraction": 0.005,
+    "allowed_sources": ["oanda", "csv_bid_ask"]
+  },
+  "backtest_dev": {
+    "min_trades": 100,
+    "min_net_return": 0.0,
+    "max_drawdown": 0.15,
+    "min_profit_factor": 1.15,
+    "max_losing_streak": 12,
+    "must_not_halt": true
+  },
+  "holdout": {
+    "min_trades": 30,
+    "min_net_return": 0.0,
+    "max_drawdown": 0.15,
+    "min_profit_factor": 1.05,
+    "must_not_halt": true
+  },
+  "stress": {
+    "cost_multiplier": 2.0,
+    "min_net_return_at_stress_cost": 0.0,
+    "param_perturbation": 0.2,
+    "min_fraction_neighbors_profitable": 0.6,
+    "max_pbo": 0.4,
+    "min_dsr": 0.9,
+    "min_worst_year_return": -0.10
+  },
+  "paper": {
+    "min_signals": 20,
+    "min_days": 45,
+    "max_drawdown": 0.08,
+    "max_mean_abs_entry_slippage_pips": 0.6,
+    "max_mean_abs_r_gap": 0.15,
+    "max_feed_mismatch_fraction": 0.05,
+    "max_kill_events": 0,
+    "reaction_delay_seconds": 30
+  },
+  "live": {
+    "poll_seconds": 20,
+    "history_bars": 1000,
+    "max_consecutive_errors": 3,
+    "stale_kill_multiplier": 4
+  }
+}

@@ -1,0 +1,5 @@
+state/
+data/
+__pycache__/
+*.pyc
+.pytest_cache/
